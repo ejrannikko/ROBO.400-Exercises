@@ -368,9 +368,41 @@ https://navigation.ros.org/configuration/packages/configuring-costmaps.html
 
     #### Cartographer SLAM
 
+    - Grid-based method: Represents the environment using occupancy grids, divided into smaller submaps.
+
+    - Two-stage operation: Local and global SLAM.
+
+    - Scan matching (local) pose estimation: Matches incoming LiDAR scans against existing submaps to estimate robot pose.
+
+    - Pose graph ptimization with loop closure for (global) localization: Uses pose graphs to optimize robot poses over a trajectory. Loop closure corrects accumulated errors when robot revisits a location.
+
+    Reference: https://google-cartographer.readthedocs.io/en/latest/
+
+    #### Hector Mapping SLAM
+
+    - Grid-based method: Represents the environment using occupancy grid.
+    
+    - Scan matching odometry and localization: Matches incoming LiDAR scans against existing map to estimate robot pose and for localization.
+
+    - Only LiDAR data is required (no odometry), requires accurate and fast LiDAR updates.
+
+    Reference: https://wiki.ros.org/hector_mapping
+
+    #### SLAM Toolbox SLAM
+
+    - Grid-based method: Represents the environment using occupancy grid.
+
+    - Pose graph otimization with loop closure.
+
+    - Scan matching odometry: Matches LiDAR scans to estimate relative robot poses and refine odometry.
+
+    Reference: https://github.com/SteveMacenski/slam_toolbox
+
     #### Extended Kalman Filter (EKF) SLAM
 
-    #### Cartographer SLAM
+    - Filtering + Feature-based method: Environment is represented with landmarks. Observed landmarks are compared with known landmarks to find associations (to known landmarks) and also to find new landmarks. New landmarks are augmented in the robot's state vector.
+
+    Reference: https://se.mathworks.com/help/nav/ref/ekfslam.html
 
 2. Mapping has now been done by tele-operating the robot. Develop an automatic approach that maps the environment without tele-operation. Robot motion generation from Ex. 3 can be used to explore the environment automatically. What criteria are important to evaluate whether mapping is progressing correctly or is completed?
 
