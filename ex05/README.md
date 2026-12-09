@@ -366,6 +366,12 @@ https://navigation.ros.org/configuration/packages/configuring-costmaps.html
 
 1. This tutorial follows Cartographer SLAM method. Name a few other existing SLAM methods? Compare them with Cartographer.
 
+2. Mapping has now been done by tele-operating the robot. Develop an automatic approach that maps the environment without tele-operation. Robot motion generation from Ex. 3 can be used to explore the environment automatically. What criteria are important to evaluate whether mapping is progressing correctly or is completed?
+
+**Solution and Demo:**
+
+1. Name a few other existing SLAM methods? Compare them with Cartographer:
+
     #### Cartographer SLAM
 
     - Grid-based method: Represents the environment using occupancy grids, divided into smaller submaps.
@@ -404,10 +410,8 @@ https://navigation.ros.org/configuration/packages/configuring-costmaps.html
 
     Reference: https://se.mathworks.com/help/nav/ref/ekfslam.html
 
-2. Mapping has now been done by tele-operating the robot. Develop an automatic approach that maps the environment without tele-operation. Robot motion generation from Ex. 3 can be used to explore the environment automatically. What criteria are important to evaluate whether mapping is progressing correctly or is completed?
+2. Autonomous mapping without teleoperation:
 
-**Solution and Demo:**
+    ```bash
 
-```bash
-
-```
+    ```
