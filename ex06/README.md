@@ -156,18 +156,17 @@ Then from RViz we select 'Next' from the RVizVisualToolGui we added to advance o
 
 **Answers to Questions:**
 
-In MoveIt 2, the PlanningSceneMonitor is the central component that keeps the robot's planning environment up to date. It connects the robot's current joint states, the robot's model, collision objects, sensor data, and the planning scene used by motion planners.
+In MoveIt 2, the PlanningSceneMonitor is the central component that keeps the robot's planning environment up to date. It connects the robot's current joint states, the robot's model, collision objects, sensor data, and the planning scene used by motion planners:
 
-To understand how it works, it helps to distinguish five related classes:
+1. RobotState - Represents the configuration of the robot at a particular moment.
+2. CurrentStateMonitor - Receives live robot-state information and maintains an updated robot state.
+3. PlanningScene - Represents the robot and its environment for collision checking and planning.
+4. PlanningSceneMonitor - Monitors incoming data and keeps the planning scene synchronized with it.
+5. PlanningSceneInterface - Provides a C++ API for external applications to add, remove, or modify objects in the planning scene.
 
-1. RobotState — represents the configuration of the robot at a particular moment.
-2. CurrentStateMonitor — receives live robot-state information and maintains an updated robot state.
-3. PlanningScene — represents the robot and its environment for collision checking and planning.
-4. PlanningSceneMonitor — monitors incoming data and keeps the planning scene synchronized with it.
-5. PlanningSceneInterface — provides an interface for external applications to add, remove, or modify objects in the planning scene.
+PlanningSceneMonitor connects to the topics provided by the MoveIt2 classes to maintain an updated planning environment.
 
-TODO
-
+Reference: https://moveit.picknik.ai/main/doc/examples/planning_scene_monitor/planning_scene_monitor_tutorial.html
 
 ## 5. Pick and place
 
