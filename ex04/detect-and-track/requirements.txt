@@ -1,0 +1,8 @@
+# NumPy 1.x is required by the ROS 2 Humble cv_bridge binary.
+numpy<2
+ipykernel>=6.0
+notebook>=6.4
+matplotlib>=3.5
+matplotlib-inline>=0.1.7,<0.2
+nbformat>=5.1
+PyYAML>=5.4

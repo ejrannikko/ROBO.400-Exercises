@@ -1,0 +1,65 @@
+color_topic: /camera/ee_cam/color/image_raw
+depth_topic: /camera/ee_cam/aligned_depth_to_color/image_raw
+camera_info_topic: /camera/ee_cam/aligned_depth_to_color/camera_info
+depth_scale: 0.001
+pair_indices:
+  - 8
+  - 19
+  - 26
+  - 32
+  - 38
+  - 43
+  - 49
+  - 59
+  - 65
+  - 72
+  - 77
+  - 83
+  - 91
+  - 96
+  - 103
+  - 109
+  - 114
+  - 120
+  - 127
+  - 134
+  - 139
+  - 144
+  - 149
+  - 154
+  - 160
+  - 165
+  - 171
+  - 177
+  - 182
+  - 188
+  - 193
+  - 200
+  - 206
+  - 211
+  - 216
+  - 221
+  - 228
+  - 235
+  - 241
+  - 248
+  - 254
+  - 261
+  - 266
+  - 272
+  - 277
+  - 286
+  - 291
+  - 296
+  - 301
+  - 306
+  - 313
+  - 318
+  - 323
+  - 330
+  - 336
+  - 341
+  - 348
+  - 353
+  - 358
+  - 364

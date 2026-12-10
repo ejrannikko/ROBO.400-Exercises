@@ -1,25 +1,33 @@
 # Exercise 4: Computer vision
 The github repository for this exercise is hosted at https://github.com/KulunuOS/detect-and-track
 
-This exercise combines computer vision with ROS 2: camera images and aligned depth are extracted from the local
-object_scan_001 ROS bag, detection and tracking are implemented with OpenCV and NumPy, and the results
-are visualized with the supplied ROS 2/RViz implementation. The colored parts stay fixed while the RGB-D camera
-moves.
+All of the files in the detect-and-track directory is from the above linked repository. The files have been kept here to make sure both users of this repository can run the code in the exercise notebook. The only modifications have been made into the detect-and-track/notebooks/detection_tracking.ipynb file where the answers to the questions can be found.
 
-You will implement **four short functions** and two brief written responses. Bag reading, depth projection, camera
-poses, point clouds, markers, image overlays, and the RViz layout are already implemented. You only export your
-tested functions and run the provided launch command.
+For the necessary videos for this exercise, you can follow the guide found on the above linked repository. In short, you need to find from the ROBO.400 Teams Ex04 folder the object_scan_001 folder and paste its contents to ```detect-and-track/object_scan_001```. After this the folder should contain ```metadata.yaml```and ```object_scan_001_0.db3```
 
-**Learning goals**
-1. read RGB and aligned-depth sensor inputs from a ROS 2 bag;
-2. implement object detection with OpenCV using HSV segmentation, morphology, and connected components;
-3. implement multi-object tracking with nearest-neighbor association;
-4. connect the tested computer-vision functions to a supplied ROS 2 node;
-5. inspect 2D detections, 3D point clouds, boxes, and tracks in RViz;
-6. explain how OpenCV processing and ROS 2 visualization form one perception pipeline.
+**Activating notebook**
 
-Red, orange, yellow, green, and blue objects are detected and tracked. Neutral gray, white, and black objects are
-outside the scope of this color-segmentation exercise.
+Install dependencies:
 
-**The specific instructions, solutions and answers for this exercise can be found in the detection_tracking.ipynb notebook in:**
-    ```/detect-and-track/notebooks```
+```bash
+sudo apt-get update
+sudo apt-get install -y python3-pip python3-venv python3-opencv \
+  python3-colcon-common-extensions ros-humble-cv-bridge \
+  ros-humble-rosbag2-py ros-humble-rosbag2-storage-default-plugins \
+  ros-humble-sensor-msgs-py ros-humble-rviz2
+```
+
+Actvate the virtual environment first by navigating to ```ex04/detect-and-track``` and then running:
+
+```bash
+bash setup_venv.sh
+source ./activate_workspace.sh
+python verify_install.py
+```
+
+Then navigate to the notebook folder:
+
+```bash
+/detect-and-track/notebooks/detection_tracking.ipynb
+```
+

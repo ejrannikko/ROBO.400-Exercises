@@ -1,0 +1,13 @@
+.venv/
+build/
+install/
+log/
+.cache/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.db3
+*.db3-*
+*.mcap
+*.bag
+*.zip
