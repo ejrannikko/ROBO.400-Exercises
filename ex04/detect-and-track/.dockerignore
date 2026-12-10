@@ -1,0 +1,4 @@
+# The workspace is mounted at runtime; send only the Dockerfile to the builder.
+**
+!Dockerfile
+!.dockerignore
