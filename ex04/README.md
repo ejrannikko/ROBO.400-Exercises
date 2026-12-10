@@ -31,6 +31,30 @@ Then navigate to the notebook folder and open the notebook (with e.g. VSCode):
 /detect-and-track/notebooks/detection_tracking.ipynb
 ```
 
+## Answers from notebook
+
+### 6. Compare with pre-built detector:
+
+In this subtask we were tasked with comparing our implemented object detector with a pre-built blob detector.
+The results for both can be found in the notebook detection_tracking.ipynb under subtask 6.
+
+*Expected output: a 2-3 sentence string.
+Hint: compare your connected-component masks with the supplied
+SimpleBlobDetector output, mentioning one advantage and one failure case of each.*
+
+**A**: The connectivity mask maps out the actually connectected regions and preserves their real shape. Touching objects can be misinterpreted as one object and small gaps can split one object into multiple ones. The blob detector can quickly detect blob-like objects but it can struggle with irregularly shape objects due to the made approximations.
+
+### 7. Supplied RViz visualization:
+
+In this subtask we were tasked with making observations from a RViz visualization where our detector and the blob detector were used on a video of the same objects as in previous subtasks.
+In the video the camera is moving and the objects stay stationary.
+
+*Expected output: a 2-3 sentence observation from RViz.
+Hint: explain why detections move in the image while their world-frame tracks
+stay compact, then name one likely cause of a broken or duplicated track.*
+
+**A**: When detections are made and the camera moves, the detections will be made in the different positions in the image. Depth and camera pose info is used to transform the frames of detected objects into the world frame. When the world frame is approximated for every image frame, the object looks like it stays still in the world. A failure in this case could be when the camera moves and a track ID is lost, the algorithm could mistakenly give it a different ID or associate the previous ID to some other object.
+
 ## Bonus exercise
 We weren't able to complete this exercise in a way that works as intended. The non-functional version can be launched from ```ex04```by running:
 
