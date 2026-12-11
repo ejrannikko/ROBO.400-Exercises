@@ -412,6 +412,22 @@ https://navigation.ros.org/configuration/packages/configuring-costmaps.html
 
 2. Autonomous mapping without teleoperation:
 
-    ```bash
+    A simple Python node based on Frontier Exploration is developed for the autonomous mapping with TurtleBot3. This is by far not an optimal solution and further development should be done.
 
+    #### 1. Start Gazebo simulation with TurtleBot3
+    ```bash
+    export TURTLEBOT3_MODEL=burger
+    ros2 launch turtlebot3_gazebo turtlebot3_unknown_house.launch.py
     ```
+    #### 2. Start cartographer SLAM with RViz visualization
+    ```bash
+    export TURTLEBOT3_MODEL=burger
+    ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=True
+    ```
+
+    #### 3. Start exploration node for automated mapping
+    ```bash
+    ros2 launch turtlebot3_autonomous_exploration explorer.launch.py
+    ```
+
+    One idea that could be used to deduce whether mapping is done is to try and from a closed loop of obstacles / occupied cells and see if there are any unexplored areas inside that loop.
